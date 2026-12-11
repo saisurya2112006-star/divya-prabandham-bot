@@ -90,7 +90,7 @@ def main():
         start = 0
 
     p = rows[start]
-    message = f"**Nālāyira Divya Prabandham — Pasuram {p['number']}**\\n\\n{p['tamil']}"
+    message = f"**Nālāyira Divya Prabandham — Pasuram {p['number']}**\n\n{p['tamil']}"
     channel_id = int(CONFIG["channel_id"])
 
     import asyncio
