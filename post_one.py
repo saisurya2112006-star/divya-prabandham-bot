@@ -15,28 +15,27 @@ IST = ZoneInfo(CONFIG.get("timezone", "Asia/Kolkata"))
 # GitHub cron runs at 00:30, 03:30, 06:30, 09:30, 12:30 and 15:30 UTC.
 # These correspond to 06:00, 09:00, 12:00, 15:00, 18:00 and 21:00 IST.
 CRON_TO_SLOT = {
-    "30 0,3,6,9,12,15 * * *": {
-        "0": "06:00", "3": "09:00", "6": "12:00",
-        "9": "15:00", "12": "18:00", "15": "21:00",
-    }
+    "30 0 * * *": "06:00",
+    "30 3 * * *": "09:00",
+    "30 6 * * *": "12:00",
+    "30 9 * * *": "15:00",
+    "30 12 * * *": "18:00",
+    "30 15 * * *": "21:00",
 }
 
 
 def get_slot(now):
     cron = os.environ.get("SCHEDULE_CRON", "").strip()
     if cron in CRON_TO_SLOT:
-        # GitHub's scheduled event identifies the intended UTC hour.
-        utc_hour = str(datetime.utcnow().hour)
-        slot_time = CRON_TO_SLOT[cron].get(utc_hour)
-        if slot_time:
-            scheduled = datetime.strptime(
-                now.strftime("%Y-%m-%d") + " " + slot_time, "%Y-%m-%d %H:%M"
-            ).replace(tzinfo=IST)
-            # Ignore extremely stale scheduled runs; normal GitHub delays are tolerated.
-            if now - scheduled > timedelta(hours=2, minutes=45):
-                print("This scheduled run is too late; skipping it.")
-                return None
-            return scheduled.strftime("%Y-%m-%d %H:%M")
+        slot_time = CRON_TO_SLOT[cron]
+        scheduled = datetime.strptime(
+            now.strftime("%Y-%m-%d") + " " + slot_time, "%Y-%m-%d %H:%M"
+        ).replace(tzinfo=IST)
+        # Ignore extremely stale scheduled runs; normal GitHub delays are tolerated.
+        if now - scheduled > timedelta(hours=2, minutes=45):
+            print("This scheduled run is too late; skipping it.")
+            return None
+        return scheduled.strftime("%Y-%m-%d %H:%M")
     # A manual workflow run posts immediately and is independently idempotent.
     run_id = os.environ.get("GITHUB_RUN_ID", "manual")
     return f"manual-{run_id}"
