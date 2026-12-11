@@ -1,7 +1,12 @@
 name: Tamil Pasuram posts
 on:
   schedule:
-    - cron: "30 0,3,6,9,12,15 * * *"
+    - cron: "30 0 * * *"
+    - cron: "30 3 * * *"
+    - cron: "30 6 * * *"
+    - cron: "30 9 * * *"
+    - cron: "30 12 * * *"
+    - cron: "30 15 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,6 +26,8 @@ jobs:
         run: python post_one.py
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
       - name: Save posting state
         run: |
           git config user.name "github-actions[bot]"
