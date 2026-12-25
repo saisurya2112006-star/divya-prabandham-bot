@@ -1,0 +1,26 @@
+﻿book_order,book_section,prabandham,tamil_title,start_number,end_number,verse_count,author,author_tamil,author_category,book_printed_page,tamil_present,english_present,complete_pairs,english_only,tamil_only,missing_both
+1,Book 1: Mudalayiram / The First Thousand,Tiruppallandu,திருப்பல்லாண்டு,1,12,12,Periyalvar,பெரியாழ்வார்,Alvar,2,12,12,12,0,0,0
+2,Book 1: Mudalayiram / The First Thousand,Periyalvar Tirumozhi,பெரியாழ்வார் திருமொழி,13,473,461,Periyalvar,பெரியாழ்வார்,Alvar,5,459,459,459,0,0,2
+3,Book 1: Mudalayiram / The First Thousand,Tiruppavai,திருப்பாவை,474,503,30,Andal,ஆண்டாள்,Alvar,92,30,30,30,0,0,0
+4,Book 1: Mudalayiram / The First Thousand,Nachiyar Tirumozhi,நாச்சியார் திருமொழி,504,646,143,Andal,ஆண்டாள்,Alvar,102,143,143,143,0,0,0
+5,Book 1: Mudalayiram / The First Thousand,Perumal Tirumozhi,பெருமாள் திருமொழி,647,751,105,Kulasekara Alvar,குலசேகரப் பெருமாள்,Alvar,128,104,104,104,0,0,1
+6,Book 1: Mudalayiram / The First Thousand,Tirucchanda Viruttam,திருச்சந்த விருத்தம்,752,871,120,Tirumalisai Alvar,திருமழிசைப்பிரான்,Alvar,131,120,120,120,0,0,0
+7,Book 1: Mudalayiram / The First Thousand,Tirumalai,திருமாலை,872,916,45,Tondaradippodi Alvar,தொண்டரடிப்பொடியாழ்வார்,Alvar,175,43,43,43,0,0,2
+8,Book 1: Mudalayiram / The First Thousand,Tiruppalliyezhuchi,திருப்பள்ளியெழுச்சி,917,926,10,Tondaradippodi Alvar,தொண்டரடிப்பொடியாழ்வார்,Alvar,183,10,10,10,0,0,0
+9,Book 1: Mudalayiram / The First Thousand,Amalanadhipiran,அமலனாதிபிரான்,927,936,10,Tiruppan Alvar,திருப்பாணாழ்வார்,Alvar,186,10,10,10,0,0,0
+10,Book 1: Mudalayiram / The First Thousand,Kanninun Siruthambu,கண்ணி நுண்சிறுத்தாம்பு,937,947,11,Madhurakavi Alvar,மதுரகவியாழ்வார்,Alvar,188,11,11,11,0,0,0
+11,Book 2: Irandam Ayiram / The Second Thousand,Periya Tirumozhi,பெரிய திருமொழி,948,2031,1084,Tirumangai Alvar,திருமங்கையாழ்வார்,Alvar,193,1078,1078,1078,0,0,6
+12,Book 2: Irandam Ayiram / The Second Thousand,Tirukkuruntandakam,திருக்குறுந்தாண்டகம்,2032,2051,20,Tirumangai Alvar,திருமங்கையாழ்வார்,Alvar,422,20,20,20,0,0,0
+13,Book 2: Irandam Ayiram / The Second Thousand,Tiruneduntandakam,திருநெடுந்தாண்டகம்,2052,2081,30,Tirumangai Alvar,திருமங்கையாழ்வார்,Alvar,426,29,29,29,0,0,1
+14,Book 3: Munram Ayiram / The Third Thousand,Tiruvaymozhi,திருவாய்மொழி,2791,3892,1102,Nammalvar,நம்மாழ்வார்,Alvar,437,913,922,913,9,0,180
+15,Book 4: Iyarppa / The Prose Works,Mudhal Tiruvandadi,முதல் திருவந்தாதி,2082,2181,100,Poigai Alvar,பொய்கையாழ்வார்,Alvar,621,99,99,99,0,0,1
+16,Book 4: Iyarppa / The Prose Works,Irandam Tiruvandadi,இரண்டாம் திருவந்தாதி,2182,2281,100,Bhutath Alvar,பூதத்தாழ்வார்,Alvar,637,99,99,99,0,0,1
+17,Book 4: Iyarppa / The Prose Works,Moondram Tiruvandadi,மூன்றாம் திருவந்தாதி,2282,2381,100,Pey Alvar,பேயாழ்வார்,Alvar,652,100,100,100,0,0,0
+18,Book 4: Iyarppa / The Prose Works,Nanmugan Tiruvandadi,நான்முகன் திருவந்தாதி,2382,2477,96,Tirumalisai Alvar,திருமழிசையாழ்வார்,Alvar,667,95,95,95,0,0,1
+19,Book 4: Iyarppa / The Prose Works,Tiruviruttam,திருவிருத்தம்,2478,2577,100,Nammalvar,நம்மாழ்வார்,Alvar,682,100,100,100,0,0,0
+20,Book 4: Iyarppa / The Prose Works,Tiruvasiriyam,திருவாசிரியம்,2578,2584,7,Nammalvar,நம்மாழ்வார்,Alvar,702,7,7,7,0,0,0
+21,Book 4: Iyarppa / The Prose Works,Periya Tiruvandadi,பெரிய திருவந்தாதி,2585,2671,87,Nammalvar,நம்மாழ்வார்,Alvar,704,87,87,87,0,0,0
+22,Book 4: Iyarppa / The Prose Works,Tiruvezhukootrirukkai,திருவெழுகூற்றிருக்கை,2672,2672,1,Tirumangai Alvar,திருமங்கையாழ்வார்,Alvar,718,1,1,1,0,0,0
+23,Book 4: Iyarppa / The Prose Works,Siriya Tirumadal,சிறிய திருமடல்,2673,2712,40,Tirumangai Alvar,திருமங்கையாழ்வார்,Alvar,720,0,0,0,0,0,40
+24,Book 4: Iyarppa / The Prose Works,Periya Tirumadal,பெரிய திருமடல்,2713,2790,78,Tirumangai Alvar,திருமங்கையாழ்வார்,Alvar,728,0,0,0,0,0,78
+25,Book 4: Iyarppa / The Prose Works,Ramanuja Nootrandhadhi,இராமாநுச நூற்றந்தாதி,3893,4000,108,Thiruvarangathamudanar,திருவரங்கத்து அமுதனார்,Acharya,741,108,108,108,0,0,0
