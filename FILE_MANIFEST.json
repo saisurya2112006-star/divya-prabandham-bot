@@ -1,0 +1,147 @@
+{
+  "project": "Sri Nalayira Divya Prabandham Seva Bot",
+  "manifest_generated": "2026-12-25",
+  "file_count": 28,
+  "files": [
+    {
+      "path": ".env.example",
+      "size_bytes": 53,
+      "sha256": "36d21a98ca3d80e28742d4dce2c7bbd0a0fcc6d7ef6f486436ecea1b0391f40c"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "size_bytes": 827,
+      "sha256": "f51c5944702f7f5576ca70391e02a9f8d0106bba4aa7754f893598d7f034fad4"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 62,
+      "sha256": "73824d6b0a7847e6c7a49d3ab61f6c398a7e0297eda3f3bdce88937f163c0b20"
+    },
+    {
+      "path": "COMPOSITION_CATALOGUE.md",
+      "size_bytes": 9849,
+      "sha256": "30c95eb5ca25f2efc152a23b540a04628ea429ab4c4f2d6da53e20b15aa5188c"
+    },
+    {
+      "path": "DATA_AUDIT.txt",
+      "size_bytes": 7668,
+      "sha256": "9f652cd8d1e7258bcd2a2186c9bf0c4097085ec7bdd6e44aa8fa9e28d00e55b5"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 11667,
+      "sha256": "bdc359e9018c87c6a05ef732f9c876bed96eba16e5b16b16573fa045b9540502"
+    },
+    {
+      "path": "TEST_RESULTS.txt",
+      "size_bytes": 2220,
+      "sha256": "c9505d24f7f208ee40b9dc1b8ccd8ec3116009328bb8112b77e152e7671d7dd2"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 301,
+      "sha256": "ac518c599f74bcabe4e7059c54e2570e4a31fb02b0213f0bee0ed69c9f4c570f"
+    },
+    {
+      "path": "data/composition_coverage.csv",
+      "size_bytes": 5416,
+      "sha256": "62b5c960d2324bff2c6b7f5ecaea773d03d2d81abaf38837b433abd2bdfac95a"
+    },
+    {
+      "path": "data/composition_index.csv",
+      "size_bytes": 16054,
+      "sha256": "ca577fdb40c61beb60693bb64afd3b6f0c44e9f65f1cf98625a2e04402b04439"
+    },
+    {
+      "path": "data/composition_index.json",
+      "size_bytes": 28806,
+      "sha256": "6e49845423c58becc5f66fe696fecbc5f32bd0255370e8a883da1fa85284ef2b"
+    },
+    {
+      "path": "data/missing_pasurams.csv",
+      "size_bytes": 88745,
+      "sha256": "3eec54af929c5de0340e6939b421f9fbcbb9ff7d0d6d99454d19c80dea12fe08"
+    },
+    {
+      "path": "data/pasurams.json",
+      "size_bytes": 11207798,
+      "sha256": "caeff90f361dc797e57d27011c668fc073f5bfa1778620bcbbb575dbc57a5166"
+    },
+    {
+      "path": "data/verification_audit.csv",
+      "size_bytes": 1841084,
+      "sha256": "b67e35934d1e6f47025e993f1924caecd7e0ca88be23ecea5062040652729db3"
+    },
+    {
+      "path": "data/verification_summary.json",
+      "size_bytes": 5476,
+      "sha256": "d24f0e383219aafbfd07ea5f43ed0ba307691815fb4a9d5adc247f024e28f6b6"
+    },
+    {
+      "path": "library.py",
+      "size_bytes": 6634,
+      "sha256": "bf1d2ca32e237cbf9bc59c7260675b78d4b6b44b6fc8e02fe4d35f53c94efb9d"
+    },
+    {
+      "path": "main.py",
+      "size_bytes": 21493,
+      "sha256": "fddcc569ec73370f9ff3354a18f2b6b39e67a1ec9882759926faddf5e476d11c"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "size_bytes": 34,
+      "sha256": "ebc319f05921f7d8d196fb93e7e47ffabc2cdda3dbd7e261d76a8fbc5ea099c8"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 18,
+      "sha256": "7941e6c8802683d54abf20e082893ac14081e73df44ec64f184c6a97adeaf15b"
+    },
+    {
+      "path": "runtime_utils.py",
+      "size_bytes": 4617,
+      "sha256": "86ab90fd6188ffcb8fcda22c674601c08e408d01bebab2bda2c2cd020fd48a3b"
+    },
+    {
+      "path": "sources/PROJECT_MADURAI_NOTICE.txt",
+      "size_bytes": 3175,
+      "sha256": "3a02ccbcf024e993b876820c15fa30568ce61123025ea30c1d26b977e7b651c8"
+    },
+    {
+      "path": "sources/SOURCE_INDEX.json",
+      "size_bytes": 5358,
+      "sha256": "492fb50d0d285bed60fda6da7feaf95f5e82065504ac455b7e469926310919bc"
+    },
+    {
+      "path": "sources/pasurams_before_tamil_alignment_correction.json",
+      "size_bytes": 8538866,
+      "sha256": "509acae15e74fada69db9fce1ad1582d5fa1a4f8566be4719e294b0441e12c48"
+    },
+    {
+      "path": "state.json",
+      "size_bytes": 106,
+      "sha256": "de8b65207501d03ed18eb722ca76008662a6adaba79378b993023db79732ad7f"
+    },
+    {
+      "path": "tests/conftest.py",
+      "size_bytes": 143,
+      "sha256": "3f96e26e31bc631d224113ae76727818c62b3fa1d50cb5f4bb870aad82224da6"
+    },
+    {
+      "path": "tests/test_bot_logic.py",
+      "size_bytes": 2319,
+      "sha256": "12bdf387a81620a668fb98dee4fd602fc9fe5466faec08197f274b384cbcc9fb"
+    },
+    {
+      "path": "tests/test_data.py",
+      "size_bytes": 4868,
+      "sha256": "05098e0e461dadba3348f6d21f15b3ee865fa14e26c55ebe721863bcd8dfa392"
+    },
+    {
+      "path": "validate_data.py",
+      "size_bytes": 7480,
+      "sha256": "e1680229d8bfea4e1c2fcaa644acc1c0755e9053ea86ab61ad4ad811c9cfdf6d"
+    }
+  ]
+}

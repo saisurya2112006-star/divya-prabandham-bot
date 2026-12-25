@@ -1,7 +1,15 @@
 {
   "timezone": "Asia/Kolkata",
   "channel_id": 1574973096392396850,
-  "daily_post_times": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
-  "sequence": "traditional",
-  "language": "Tamil only"
+  "daily_post_times": [
+    "06:00",
+    "09:00",
+    "12:00",
+    "15:00",
+    "18:00",
+    "21:00"
+  ],
+  "posts_per_day": 6,
+  "language": "Tamil and English translation (transliteration deferred)",
+  "sequence": "traditional"
 }

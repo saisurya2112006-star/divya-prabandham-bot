@@ -1,0 +1,24 @@
+Local validation run — 25 December 2026
+======================================
+
+PASS: Python syntax compilation for bot, helpers, validator, tests, and scripts.
+PASS: pytest -q — 21 tests passed (0 failures).
+PASS: validate_data.py — exact 1..4000 sequence, 25 continuous non-overlapping composition ranges, and all 4,000 composition/author assignments reconciled.
+PASS: Composition catalogue — 25 works in uploaded book Contents order; 10 Book 1, 3 Book 2, 1 Book 3, 11 Book 4; 24 Alvar Prabandhams and 1 Acharya Prabandham.
+PASS: Per-record source-book metadata — all 4,000 entries have Tamil composition title, Tamil author, book section, contents order, printed page, and mapping status.
+PASS: Per-work coverage report — 25 rows reconcile to 4,000 records; 3,678 Tamil/English pairs, 9 English-only entries, and 313 entries missing both texts.
+PASS: Verification audit and missing list — 4,000 audit rows and 322 incomplete entries reconcile to dataset.
+PASS: Configuration — Asia/Kolkata, configured channel ID, six daily times, and existing state cursor preserved.
+PASS: Static command source check — nine slash command declarations present; CI smoke-test is configured to import discord.py and verify exact command registration.
+
+NOT RUN LOCALLY: importing discord.py, Discord API login, live application-command sync, target-channel permission checks, or message delivery. discord.py is pinned in requirements.txt and installed by the GitHub Actions workflow. A live Discord test requires the user's token, bot installation, and channel permissions.
+
+TEXT ACCURACY LIMITATION:
+- Composition catalogue and work/author mapping are complete for all 4,000 positions.
+- 0/4,000 entries are fully verse-by-verse proofread for Tamil against the uploaded primary book.
+- 0/4,000 entries are fully proofread against the published English translation.
+- 313 entries have neither Tamil nor English in the current dataset; 9 entries are English-only.
+- The Part 4 Tamil +9 alignment correction is based on source sequence/anchor comparisons, not a line-by-line proofread of all affected entries.
+- Transliteration is deferred.
+
+No claim of 100% verse-text accuracy or a complete 4,000-text corpus is made.
