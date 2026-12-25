@@ -51,28 +51,15 @@ def make_embed(row: dict) -> discord.Embed:
     author = row.get("author") or "Attribution not recorded"
     work_tamil = row.get("prabandham_tamil", "")
     author_tamil = row.get("author_tamil", "")
-    category = row.get("author_category") or row.get("composition_type") or ""
     description = (
-        f"**Prabandham:** {work}" + (f" · {work_tamil}" if work_tamil else "") + "\n"
-        f"**Author:** {author}" + (f" · {author_tamil}" if author_tamil else "") + "\n"
-        f"**Category:** {category}"
+        f"**Prabandham:** {work}" + (f" · {work_tamil}" if work_tamil else "") + "\\n"
+        f"**Alvar / Author:** {author}" + (f" · {author_tamil}" if author_tamil else "")
     )
-    embed = discord.Embed(
+    return discord.Embed(
         title=f"Pasuram {number} · {work}"[:256],
         description=description[:4096],
         colour=discord.Colour.from_rgb(190, 150, 70),
     )
-    sources = row.get("source_urls", {})
-    links = []
-    if sources.get("tamil"):
-        links.append(f"[Tamil source]({sources['tamil']})")
-    if sources.get("english"):
-        links.append(f"[English source]({sources['english']})")
-    if links:
-        embed.add_field(name="Source references", value=" · ".join(links), inline=False)
-    embed.set_footer(text="Text pair present; not individually proofread verse-by-verse against the printed edition.")
-    return embed
-
 
 async def send_chunks(channel, label: str, text: str):
     text = str(text).strip()
