@@ -48,9 +48,9 @@ def get_slot(now: datetime) -> str | None:
 def make_embed(row: dict) -> discord.Embed:
     number = row["number"]
     work = row.get("prabandham") or "Divya Prabandham"
-    author = row.get("author") or "Attribution not recorded"
+    author = row.get("azhwar") or row.get("author") or "Attribution not recorded"
     work_tamil = row.get("prabandham_tamil", "")
-    author_tamil = row.get("author_tamil", "")
+    author_tamil = row.get("azhwar_tamil") or row.get("author_tamil", "")
     description = (
         f"**Prabandham:** {work}" + (f" · {work_tamil}" if work_tamil else "") + "\\n"
         f"**Alvar / Author:** {author}" + (f" · {author_tamil}" if author_tamil else "")
