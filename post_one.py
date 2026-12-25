@@ -1,19 +1,22 @@
+from __future__ import annotations
+
+import asyncio
 import json
 import os
-from pathlib import Path
 from datetime import datetime, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import discord
 
-ROOT = Path(__file__).parent
-CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-DATA = ROOT / "data" / "pasurams_tamil.json"
-STATE = ROOT / "state.json"
-IST = ZoneInfo(CONFIG.get("timezone", "Asia/Kolkata"))
+from library import DataError, load_database, is_available, next_available
+from runtime_utils import migrate_state
 
-# GitHub cron runs at 00:30, 03:30, 06:30, 09:30, 12:30 and 15:30 UTC.
-# These correspond to 06:00, 09:00, 12:00, 15:00, 18:00 and 21:00 IST.
+ROOT = Path(__file__).parent
+CONFIG_FILE = ROOT / "config.json"
+DATA_FILE = ROOT / "data" / "pasurams.json"
+STATE_FILE = ROOT / "state.json"
+
 CRON_TO_SLOT = {
     "30 0 * * *": "06:00",
     "30 3 * * *": "09:00",
@@ -24,24 +27,80 @@ CRON_TO_SLOT = {
 }
 
 
-def get_slot(now):
+def read_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def get_slot(now: datetime) -> str | None:
     cron = os.environ.get("SCHEDULE_CRON", "").strip()
     if cron in CRON_TO_SLOT:
         slot_time = CRON_TO_SLOT[cron]
         scheduled = datetime.strptime(
             now.strftime("%Y-%m-%d") + " " + slot_time, "%Y-%m-%d %H:%M"
-        ).replace(tzinfo=IST)
-        # Ignore extremely stale scheduled runs; normal GitHub delays are tolerated.
+        ).replace(tzinfo=now.tzinfo)
         if now - scheduled > timedelta(hours=2, minutes=45):
-            print("This scheduled run is too late; skipping it.")
+            print("Scheduled run is too late; skipping stale post.")
             return None
         return scheduled.strftime("%Y-%m-%d %H:%M")
-    # A manual workflow run posts immediately and is independently idempotent.
-    run_id = os.environ.get("GITHUB_RUN_ID", "manual")
-    return f"manual-{run_id}"
+    return f"manual-{os.environ.get('GITHUB_RUN_ID', 'manual')}"
 
 
-async def send_message(channel_id, message):
+def make_embed(row: dict) -> discord.Embed:
+    number = row["number"]
+    work = row.get("prabandham") or "Divya Prabandham"
+    author = row.get("author") or "Attribution not recorded"
+    work_tamil = row.get("prabandham_tamil", "")
+    author_tamil = row.get("author_tamil", "")
+    category = row.get("author_category") or row.get("composition_type") or ""
+    description = (
+        f"**Prabandham:** {work}" + (f" · {work_tamil}" if work_tamil else "") + "\n"
+        f"**Author:** {author}" + (f" · {author_tamil}" if author_tamil else "") + "\n"
+        f"**Category:** {category}"
+    )
+    embed = discord.Embed(
+        title=f"Pasuram {number} · {work}"[:256],
+        description=description[:4096],
+        colour=discord.Colour.from_rgb(190, 150, 70),
+    )
+    sources = row.get("source_urls", {})
+    links = []
+    if sources.get("tamil"):
+        links.append(f"[Tamil source]({sources['tamil']})")
+    if sources.get("english"):
+        links.append(f"[English source]({sources['english']})")
+    if links:
+        embed.add_field(name="Source references", value=" · ".join(links), inline=False)
+    embed.set_footer(text="Text pair present; not individually proofread verse-by-verse against the printed edition.")
+    return embed
+
+
+async def send_chunks(channel, label: str, text: str):
+    text = str(text).strip()
+    if not text:
+        return
+    limit = 1850
+    chunks = []
+    while len(text) > limit:
+        cut = text.rfind("\n", 0, limit)
+        if cut < int(limit * 0.55):
+            cut = text.rfind(" ", 0, limit)
+        if cut < int(limit * 0.55):
+            cut = limit
+        else:
+            cut += 1
+        chunks.append(text[:cut])
+        text = text[cut:]
+    if text:
+        chunks.append(text)
+    for index, chunk in enumerate(chunks, 1):
+        suffix = f" · {index}/{len(chunks)}" if len(chunks) > 1 else ""
+        await channel.send(
+            f"**{label}{suffix}**\n{chunk}",
+            allowed_mentions=discord.AllowedMentions.none(),
+        )
+
+
+async def send_pasuram(token: str, channel_id: int, row: dict):
     intents = discord.Intents.none()
     client = discord.Client(intents=intents)
 
@@ -49,61 +108,57 @@ async def send_message(channel_id, message):
     async def on_ready():
         try:
             channel = client.get_channel(channel_id) or await client.fetch_channel(channel_id)
-            await channel.send(message)
-            print("Discord message sent successfully.")
+            await channel.send(
+                embed=make_embed(row),
+                allowed_mentions=discord.AllowedMentions.none(),
+            )
+            await send_chunks(channel, "தமிழ் பாசுரம்", row.get("tamil", ""))
+            await send_chunks(channel, "English translation", row.get("english", ""))
+            print(f"Successfully posted bilingual Pasuram {row['number']}.")
         finally:
             await client.close()
 
-    await client.start(os.environ["DISCORD_TOKEN"])
+    await client.start(token)
 
 
 def main():
-    token = os.environ.get("DISCORD_TOKEN")
+    token = os.environ.get("DISCORD_TOKEN", "").strip()
     if not token:
         raise SystemExit("Missing DISCORD_TOKEN GitHub Actions secret.")
-    if not DATA.exists():
-        raise SystemExit("Missing data/pasurams_tamil.json.")
 
-    payload = json.loads(DATA.read_text(encoding="utf-8"))
-    rows = sorted(
-        (p for p in payload.get("pasurams", [])
-         if p.get("number") and p.get("tamil", "").strip()),
-        key=lambda p: p["number"],
-    )
-    if not rows:
-        raise SystemExit("No Tamil Pasurams found.")
+    config = read_json(CONFIG_FILE)
+    zone = ZoneInfo(config.get("timezone", "Asia/Kolkata"))
+    channel_id = int(config["channel_id"])
+    rows = load_database(DATA_FILE)
+    eligible = [row for row in rows if is_available(row)]
+    if not eligible:
+        raise DataError("No Pasurams have both Tamil and English text.")
 
-    now = datetime.now(IST)
+    now = datetime.now(zone)
     slot = get_slot(now)
     if slot is None:
         return
 
-    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {
-        "last_posted_index": -1, "last_posted_slot": ""
-    }
+    raw_state = read_json(STATE_FILE) if STATE_FILE.exists() else None
+    state = migrate_state(raw_state)
     if state.get("last_posted_slot") == slot:
-        print("This slot was already posted; skipping.")
+        print(f"Slot {slot} was already posted; skipping duplicate.")
         return
 
-    start = int(state.get("last_posted_index", -1)) + 1
-    if start >= len(rows):
-        start = 0
+    row = next_available(rows, int(state["last_posted_number"]))
+    if row is None:
+        raise SystemExit("No further complete Tamil-English Pasuram remains after the saved cursor.")
 
-    p = rows[start]
-    message = f"**Nālāyira Divya Prabandham — Pasuram {p['number']}**\n\n{p['tamil']}"
-    channel_id = int(CONFIG["channel_id"])
+    asyncio.run(send_pasuram(token, channel_id, row))
 
-    import asyncio
-    asyncio.run(send_message(channel_id, message))
-
-    STATE.write_text(
-        json.dumps(
-            {"last_posted_index": start, "last_posted_slot": slot},
-            ensure_ascii=False, indent=2
-        ),
-        encoding="utf-8",
-    )
-    print(f"Posted Tamil Pasuram {p['number']}.")
+    state["last_posted_number"] = int(row["number"])
+    state["last_posted_index"] = int(row["number"]) - 1
+    state["last_posted_slot"] = slot
+    state["schema_version"] = 2
+    temp = STATE_FILE.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temp, STATE_FILE)
+    print(f"Saved posting cursor at Pasuram {row['number']}.")
 
 
 if __name__ == "__main__":
