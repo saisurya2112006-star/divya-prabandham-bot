@@ -1,4 +1,4 @@
-name: Tamil Pasuram posts
+name: Daily Divya Prabandham posts (Tamil + English)
 on:
   schedule:
     - cron: "30 0 * * *"
@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: tamil-pasuram-post
+  group: divya-prabandham-daily-post
   cancel-in-progress: false
 jobs:
   post:
@@ -21,8 +21,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install discord.py
-      - name: Post one Tamil Pasuram
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Post one bilingual Pasuram
         run: python post_one.py
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
@@ -33,4 +34,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add state.json
-          git diff --cached --quiet || (git commit -m "Update Tamil Pasuram posting state" && git push)
+          git diff --cached --quiet || (git commit -m "Update Divya Prabandham posting state" && git push)
