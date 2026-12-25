@@ -52,7 +52,7 @@ def make_embed(row: dict) -> discord.Embed:
     work_tamil = row.get("prabandham_tamil", "")
     author_tamil = row.get("azhwar_tamil") or row.get("author_tamil", "")
     description = (
-        f"**Prabandham:** {work}" + (f" · {work_tamil}" if work_tamil else "") + "\\n"
+        f"**Prabandham:** {work}" + (f" · {work_tamil}" if work_tamil else "") + "\n"
         f"**Alvar / Author:** {author}" + (f" · {author_tamil}" if author_tamil else "")
     )
     return discord.Embed(
