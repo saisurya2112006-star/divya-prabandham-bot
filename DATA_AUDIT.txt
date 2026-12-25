@@ -1,0 +1,145 @@
+SRI NALAYIRA DIVYA PRABANDHAM BOT — DATA AND COMPOSITION AUDIT
+Updated: 25 December 2026
+
+1. SOURCE-BOOK COMPOSITION CATALOGUE
+
+The uploaded primary reference is:
+  The Sacred Book of Four Thousand: Nalayira Divya Prabandham,
+  Srirama Bharati, Sri Sadagopan Tirunarayanaswami Divya Prabandha Pathasala,
+  July 2000. The table of contents is on PDF pages 6–7.
+
+The book contents lists 25 works in four sections. The project now includes all
+25 catalogue entries, their Tamil title, author, author category, book-section,
+book contents order, printed page number, and canonical sequence range. Every
+one of the 4,000 numbered dataset records carries matching work and author
+metadata. The bot has a /prabandhams command to list all 25 works and a
+/prabandham command that accepts canonical, source-book, and Tamil titles.
+
+BOOK 1 — MUDALAYIRAM / THE FIRST THOUSAND (10 works)
+  1. Tiruppallandu — 1–12 — Periyalvar — printed page 2
+  2. Periyalvar Tirumozhi — 13–473 — Periyalvar — printed page 5
+  3. Tiruppavai — 474–503 — Andal — printed page 92
+  4. Nachiyar Tirumozhi — 504–646 — Andal — printed page 102
+  5. Perumal Tirumozhi — 647–751 — Kulasekara Alvar — printed page 128
+  6. Tirucchanda Viruttam — 752–871 — Tirumalisai Alvar — printed page 131
+  7. Tirumalai — 872–916 — Tondaradippodi Alvar — printed page 175
+  8. Tiruppalliyezhuchi — 917–926 — Tondaradippodi Alvar — printed page 183
+  9. Amalanadhipiran — 927–936 — Tiruppan Alvar — printed page 186
+ 10. Kanninun Siruthambu — 937–947 — Madhurakavi Alvar — printed page 188
+
+BOOK 2 — IRANDAM AYIRAM / THE SECOND THOUSAND (3 works)
+ 11. Periya Tirumozhi — 948–2031 — Tirumangai Alvar — printed page 193
+ 12. Tirukkuruntandakam — 2032–2051 — Tirumangai Alvar — printed page 422
+ 13. Tiruneduntandakam — 2052–2081 — Tirumangai Alvar — printed page 426
+
+BOOK 3 — MUNRAM AYIRAM / THE THIRD THOUSAND (1 work)
+ 14. Tiruvaymozhi — 2791–3892 — Nammalvar — printed page 437
+
+BOOK 4 — IYARPPA / THE PROSE WORKS (11 works)
+ 15. Mudhal Tiruvandadi — 2082–2181 — Poigai Alvar — printed page 621
+ 16. Irandam Tiruvandadi — 2182–2281 — Bhutath Alvar — printed page 637
+ 17. Moondram Tiruvandadi — 2282–2381 — Pey Alvar — printed page 652
+ 18. Nanmugan Tiruvandadi — 2382–2477 — Tirumalisai Alvar — printed page 667
+ 19. Tiruviruttam — 2478–2577 — Nammalvar — printed page 682
+ 20. Tiruvasiriyam — 2578–2584 — Nammalvar — printed page 702
+ 21. Periya Tiruvandadi — 2585–2671 — Nammalvar — printed page 704
+ 22. Tiruvezhukootrirukkai — 2672 — Tirumangai Alvar — printed page 718
+ 23. Siriya Tirumadal — 2673–2712 — Tirumangai Alvar — printed page 720
+ 24. Periya Tirumadal — 2713–2790 — Tirumangai Alvar — printed page 728
+ 25. Ramanuja Nootrandhadhi — 3893–4000 — Thiruvarangathamudanar — printed page 741
+
+The printed order in Books 3 and 4 is retained even though the global numbered
+sequence places Iyarppa works 2082–2790 before Tiruvaymozhi 2791–3892. All 25
+ranges, when sorted by sequence number, form an exact, non-overlapping partition
+of positions 1–4000.
+
+Scope distinction: 24 works are Alvar Prabandhams. Ramanuja Nootrandhadhi is the
+25th work in the uploaded book contents, composed by Thiruvarangathamudanar,
+and is labelled an Acharya Prabandham — not an Alvar work.
+
+2. TEXT COVERAGE — NOT THE SAME AS COMPOSITION MAPPING
+
+- Numbered positions: 4,000 (1–4000), unique and continuous.
+- Composition/author metadata mapped: 4,000 / 4,000.
+- Distinct source-book works indexed: 25 / 25.
+- Complete Tamil + English pairs: 3,678.
+- English-only entries: 9 (canonical numbers 2971–2979).
+- Entries missing both Tamil and English: 313.
+- Total incomplete entries: 322.
+- Transliteration: 0; deliberately deferred.
+- Verse-by-verse Tamil proofreading against the uploaded book: 0 / 4,000.
+- Verse-by-verse English proofreading against the uploaded book / published edition: 0 / 4,000.
+
+Per-work text coverage is in data/composition_coverage.csv. It is calculated
+from the actual fields in data/pasurams.json; it does not imply proof-reading.
+The exact unresolved numbers are in data/missing_pasurams.csv and every number
+has one row in data/verification_audit.csv.
+
+3. PART 4 TAMIL NUMBERING ALIGNMENT
+
+The Project Madurai Part 4 Tamil text has a source-numbering offset in the
+extracted later run. Checked anchor passages show that its displayed Tamil
+labels 2971, 3873, and 3883 align with canonical English/global sequence numbers
+2980, 3882, and 3892 respectively. The dataset maps displayed label n to
+canonical n+9 for this identified run and retains the original source label per
+record. The prior dataset is preserved at
+sources/pasurams_before_tamil_alignment_correction.json.
+
+Consequently, canonical numbers 2971–2979 currently have English but no Tamil
+text. No Tamil text was invented. A separate Project Madurai Part 4 English
+source typo at the passage sequentially located at 3535 (printed as 3435)
+is documented in sources/SOURCE_INDEX.json.
+
+4. BOT CHANGES IN THIS UPDATE
+
+- Added data/composition_index.json with all 25 source-book works.
+- Expanded data/composition_index.csv with printed title, Tamil title, author,
+  author Tamil name, type, section, book order, printed page, range source,
+  aliases, and metadata basis.
+- Added matching per-Pasuram fields to all 4,000 records.
+- Expanded verification_audit.csv and missing_pasurams.csv with work/author
+  Tamil names and source-book section/order/page fields.
+- Added data/composition_coverage.csv and COMPOSITION_CATALOGUE.md.
+- Added /prabandhams to show all 25 entries with ranges and current text counts.
+- Updated /prabandham and /azhwar lookups to accept Tamil titles/names.
+- Added tests for full catalogue coverage and Tamil aliases.
+
+5. TEST RESULTS
+
+Run locally after this update:
+  python -m compileall -q .
+  python validate_data.py
+  pytest -q
+
+The recorded local result is 21 tests passed. Dataset validation confirms 4,000
+records, all 25 work ranges, all 4,000 work/author assignments, source-order
+metadata, audit reconciliation, and text coverage counts.
+
+Not run locally: importing discord.py, Discord API login, permissions, actual
+message delivery, and live slash-command sync. The CI workflow installs the
+pinned dependency and smoke-tests nine registered commands. A live Discord test
+still requires the user's token and guild/channel permissions.
+
+6. SOURCES AND REDISTRIBUTION NOTE
+
+Primary uploaded source:
+  The Sacred Book of Four Thousand, Srirama Bharati (2000), Contents, PDF pp. 6–7.
+
+Project Madurai contents/range pages:
+  Part 1: https://www.projectmadurai.org/pm_etexts/utf8/pmuni0621_tam.html
+  Part 2: https://www.projectmadurai.org/pm_etexts/utf8/pmuni0622_tam.html
+  Part 3: https://www.projectmadurai.org/pm_etexts/utf8/pmuni0623_tam.html
+  Part 4: https://www.projectmadurai.org/pm_etexts/utf8/pmuni0624_tam.html
+
+Project Madurai's notice says third-party redistribution is permitted provided
+the original header page is kept intact. This project records source links and
+attribution but does not bundle the full original Project Madurai source headers.
+Review those requirements before publishing extracted text publicly.
+
+CONCLUSION
+
+All 25 compositions from the uploaded book are now indexed, authored, ranged,
+visible to the bot, and attached to every numbered record. This completes the
+composition catalogue and metadata mapping. It does NOT complete the missing
+Tamil/English Pasuram text or verse-by-verse proofreading. No 100% text-accuracy
+claim is made.
